@@ -1,0 +1,7 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata: {name: ministore, labels: {release: mon}}
+spec:
+  selector:
+    matchExpressions: [{key: app, operator: In, values: [frontend, products, orders]}]
+  endpoints: [{port: http, path: /metrics, interval: 15s}]

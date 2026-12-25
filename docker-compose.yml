@@ -1,0 +1,18 @@
+x-db: &env
+  DB_URL: postgresql://store:store123@db:5432/store
+services:
+  db:
+    image: postgres:16-alpine
+    environment: {POSTGRES_USER: store, POSTGRES_PASSWORD: store123, POSTGRES_DB: store}
+    volumes: ["./init.sql:/docker-entrypoint-initdb.d/init.sql:ro"]
+  products: {build: ./products, environment: *env}
+  orders: {build: ./orders, environment: *env}
+  frontend: {build: ./frontend}
+  selenium: {image: "selenium/standalone-chrome:latest", shm_size: 2gb}
+  tests:
+    image: python:3.12-slim
+    profiles: [test]
+    user: "${RUN_AS:-1000:1000}"
+    environment: {HOME: /tmp}
+    volumes: ["./tests:/tests:ro", "./reports:/reports"]
+    command: sh -c "pip install -q --user selenium pytest pytest-html && python -m pytest /tests -p no:cacheprovider --junitxml=/reports/ui.xml --html=/reports/ui.html --self-contained-html"

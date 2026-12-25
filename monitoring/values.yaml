@@ -1,0 +1,4 @@
+grafana:
+  adminPassword: admin123
+alertmanager:
+  enabled: false
