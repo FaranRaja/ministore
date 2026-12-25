@@ -15,7 +15,7 @@ def driver(request):
     d.quit()
 
 def test_products_listed(driver):
-    assert "Laptop" in driver.page_source and "Mouse" in driver.page_source
+    assert "Keyboard" in driver.page_source and "Mouse" in driver.page_source
 
 def test_place_order(driver):
     driver.find_element(By.ID, "buy-2").click()
